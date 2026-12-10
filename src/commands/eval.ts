@@ -8,7 +8,6 @@ import {
 } from "discord.js";
 import util from "node:util";
 
-import { SUPPORT_GUILD_ID } from "~/config";
 import type Core from "~/core/Core";
 import { BotCommand } from "~/core/types/BotCommand";
 import { ellipsis } from "~/core/utils/string";
@@ -38,7 +37,7 @@ export class EvalCommand extends BotCommand {
         type: ApplicationCommandType.ChatInput,
       },
       options: {
-        guilds: [SUPPORT_GUILD_ID],
+        guilds: [process.env["SUPPORT_GUILD_ID"] ?? "678566031874064394"],
         whitelist: ["532239959281893397", "656348235203477513"],
       },
     });
