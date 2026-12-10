@@ -15,6 +15,7 @@ import {
   TextInputStyle,
 } from "discord.js";
 
+import { NEIS_TOKEN } from "~/config";
 import type Core from "~/core/Core";
 import {
   type BotCommand,
@@ -395,7 +396,7 @@ export class AccountSettingsSubcommand extends Subcommand {
     });
 
     const response = await fetch(
-      `https://open.neis.go.kr/hub/schoolInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&SCHUL_NM=${encodeURI(schoolName)}`,
+      `https://open.neis.go.kr/hub/schoolInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&SCHUL_NM=${encodeURI(schoolName)}`,
     );
     const data = await response.json() as NeisSchoolResponse;
     const result = data.schoolInfo?.[1].row;
@@ -534,7 +535,7 @@ export class AccountSettingsSubcommand extends Subcommand {
 
   private async getSchool(code: [string, string]): Promise<NeisSchoolRow | undefined> {
     const response = await fetch(
-      `https://open.neis.go.kr/hub/schoolInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${code[0]}&SD_SCHUL_CODE=${code[1]}`,
+      `https://open.neis.go.kr/hub/schoolInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${code[0]}&SD_SCHUL_CODE=${code[1]}`,
     );
     const data = await response.json() as NeisSchoolResponse;
     return data.schoolInfo?.[1].row?.[0];
@@ -542,7 +543,7 @@ export class AccountSettingsSubcommand extends Subcommand {
 
   private async getClassInfo(code: string[], grade?: string): Promise<NeisClassRow[]> {
     const response = await fetch(
-      `https://open.neis.go.kr/hub/classInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${code[0] ?? ""}&SD_SCHUL_CODE=${code[1] ?? ""}&AY=${new Date().getFullYear()}&GRADE=${grade ?? ""}`,
+      `https://open.neis.go.kr/hub/classInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${code[0] ?? ""}&SD_SCHUL_CODE=${code[1] ?? ""}&AY=${new Date().getFullYear()}&GRADE=${grade ?? ""}`,
     );
     const data = await response.json() as NeisClassResponse;
     return data.classInfo?.[1].row ?? [];

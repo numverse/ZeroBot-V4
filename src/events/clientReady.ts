@@ -5,6 +5,7 @@ import {
 import fs from "node:fs";
 import path from "node:path";
 
+import { SUPPORT_GUILD_ID } from "~/config";
 import { defineEvent } from "~/core/helpers/defineEvent";
 import {
   sendLog,
@@ -41,7 +42,7 @@ export const clientReadyEvent = defineEvent({
       const shard = core.client.shard;
       const isLastShard = shard !== null && shard.ids.includes(shard.count - 1);
       const supportShardId = shard !== null
-        ? Number((BigInt(process.env["SUPPORT_GUILD_ID"] ?? "678566031874064394") >> 22n) % BigInt(shard.count))
+        ? Number((BigInt(SUPPORT_GUILD_ID) >> 22n) % BigInt(shard.count))
         : 0;
       const isSingleTarget = restartConfig.type === "single"
         && (shard === null || shard.ids.includes(supportShardId));

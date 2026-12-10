@@ -8,6 +8,7 @@ import {
   MessageFlags,
 } from "discord.js";
 
+import { KOREANBOTS_TOKEN } from "~/config";
 import type Core from "~/core/Core";
 import {
   type BotCommand,
@@ -92,7 +93,7 @@ export class GameCompSubcommand extends Subcommand {
       `https://koreanbots.dev/api/v2/bots/${botId}/vote?userID=${interaction.user.id}`,
       {
         headers: {
-          "Authorization": process.env["KOREANBOTS_TOKEN"] ?? "",
+          "Authorization": KOREANBOTS_TOKEN ?? "",
           "Content-Type": "application/json",
         },
       },

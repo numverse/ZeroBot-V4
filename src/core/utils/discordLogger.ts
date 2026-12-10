@@ -5,6 +5,11 @@ import {
   type MessagePayload,
 } from "discord.js";
 
+import {
+  LOGGING_CHANNEL_ID,
+  SUPPORT_GUILD_ID,
+} from "~/config";
+
 export const pendingLogs: (MessageCreateOptions | MessagePayload | string)[] = [];
 
 export async function sendLog(
@@ -20,8 +25,7 @@ export async function sendLog(
     return undefined;
   }
 
-  const loggingChannelId = process.env["LOGGING_CHANNEL_ID"] ?? "1146865229955874967";
-  const local = client.channels.cache.get(loggingChannelId);
+  const local = client.channels.cache.get(LOGGING_CHANNEL_ID);
   if (local?.isSendable() === true) {
     return local.send(content);
   }
@@ -33,8 +37,7 @@ export async function sendLog(
 
   let targetShard = 0;
   try {
-    const supportGuildId = process.env["SUPPORT_GUILD_ID"] ?? "678566031874064394";
-    const n = Number((BigInt(supportGuildId) >> 22n) % BigInt(shardUtil.count));
+    const n = Number((BigInt(SUPPORT_GUILD_ID) >> 22n) % BigInt(shardUtil.count));
     if (Number.isFinite(n) && n >= 0 && n < shardUtil.count) {
       targetShard = n;
     }
@@ -59,7 +62,7 @@ export async function sendLog(
       },
       {
         context: {
-          logChannelId: loggingChannelId,
+          logChannelId: LOGGING_CHANNEL_ID,
           payload: content,
         },
         shard: targetShard,

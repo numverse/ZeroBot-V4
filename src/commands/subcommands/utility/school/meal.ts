@@ -10,6 +10,7 @@ import {
   type User,
 } from "discord.js";
 
+import { NEIS_TOKEN } from "~/config";
 import type Core from "~/core/Core";
 import {
   type BotCommand,
@@ -98,7 +99,7 @@ export class UtilitySchoolMealSubcommand extends Subcommand {
       }
 
       const response = await fetch(
-        `https://open.neis.go.kr/hub/schoolInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&SCHUL_NM=${encodeURI(school)}`,
+        `https://open.neis.go.kr/hub/schoolInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&SCHUL_NM=${encodeURI(school)}`,
       );
       const data = await response.json() as NeisSchoolInfoResponse;
       const target = data.schoolInfo?.[1].row?.[0];
@@ -384,7 +385,7 @@ export class UtilitySchoolMealSubcommand extends Subcommand {
 
   private async getSchoolName(schCode: string[]): Promise<string | undefined> {
     const response = await fetch(
-      `https://open.neis.go.kr/hub/schoolInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${schCode[0] ?? ""}&SD_SCHUL_CODE=${schCode[1] ?? ""}`,
+      `https://open.neis.go.kr/hub/schoolInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${schCode[0] ?? ""}&SD_SCHUL_CODE=${schCode[1] ?? ""}`,
     );
     const data = await response.json() as NeisSchoolInfoResponse;
     return data.schoolInfo?.[1].row?.[0]?.SCHUL_NM;
@@ -399,7 +400,7 @@ export class UtilitySchoolMealSubcommand extends Subcommand {
   ): Promise<InteractionEditReplyOptions & InteractionUpdateOptions> {
     const ymd = this.dateFormat(date.getFullYear(), date.getMonth() + 1, date.getDate());
     const response = await fetch(
-      `https://open.neis.go.kr/hub/mealServiceDietInfo?KEY=${process.env["NEIS_TOKEN"] ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${schCode[0] ?? ""}&SD_SCHUL_CODE=${schCode[1] ?? ""}&MLSV_YMD=${ymd}`,
+      `https://open.neis.go.kr/hub/mealServiceDietInfo?KEY=${NEIS_TOKEN ?? ""}&Type=json&ATPT_OFCDC_SC_CODE=${schCode[0] ?? ""}&SD_SCHUL_CODE=${schCode[1] ?? ""}&MLSV_YMD=${ymd}`,
     );
     const mealJson = await response.json() as NeisMealResponse;
     const rows = mealJson.mealServiceDietInfo?.[1].row ?? [];

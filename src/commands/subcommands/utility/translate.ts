@@ -10,6 +10,7 @@ import {
   type StringSelectMenuInteraction,
 } from "discord.js";
 
+import { DEEPL_TOKEN } from "~/config";
 import type Core from "~/core/Core";
 import {
   type BotCommand,
@@ -473,7 +474,7 @@ export class UtilityTranslateSubcommand extends Subcommand {
         text: [text],
       }),
       headers: {
-        "Authorization": `DeepL-Auth-Key ${process.env["DEEPL_TOKEN"] ?? ""}`,
+        "Authorization": `DeepL-Auth-Key ${DEEPL_TOKEN ?? ""}`,
         "Content-Type": "application/json",
       },
       method: "POST",

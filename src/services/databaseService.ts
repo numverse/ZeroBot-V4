@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+import { MONGODB_URI } from "~/config";
 import { type BotService } from "~/core/types/BotService";
 
 import "~/database/models/game";
@@ -36,17 +37,7 @@ export class DatabaseService implements BotService {
       console.warn("Mongoose default connection disconnected.");
     });
 
-    const mongoUser = encodeURIComponent(process.env["MONGO_USER"] ?? "");
-    const mongoPass = encodeURIComponent(process.env["MONGO_PASS"] ?? "");
-    const mongoHost = process.env["MONGO_HOST"] ?? "localhost";
-    const mongoPort = process.env["MONGO_PORT"] ?? "27017";
-    const mongoName = process.env["MONGO_NAME"] ?? "zerobot";
-    const mongoOptions = process.env["MONGO_OPTIONS"] ?? "";
-    const mongoUri = (mongoUser !== "" && mongoPass !== "")
-      ? `mongodb://${mongoUser}:${mongoPass}@${mongoHost}:${mongoPort}/${mongoName}?${mongoOptions}`
-      : `mongodb://${mongoHost}:${mongoPort}/${mongoName}?${mongoOptions}`;
-
-    await mongoose.connect(mongoUri, {
+    await mongoose.connect(MONGODB_URI, {
       autoIndex: true,
       connectTimeoutMS: 60_000,
       socketTimeoutMS: 45_000,
