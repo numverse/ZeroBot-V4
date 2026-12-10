@@ -14,33 +14,41 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
-  "dependencies": {
-    "discord.js": "^14.25.1",
-    "dotenv": "^17.4.2"
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "lint": "eslint ."
   },
-  "scripts" : {
-    "dev": "tsx --watch src/index.ts"
+  "dependencies": {
+    "discord.js": "^14.27.0",
+    "dotenv": "^16.4.7",
+    "google-sr": "^4.0.0",
+    "hangul-js": "^0.2.6",
+    "mongoose": "latest",
+    "sharp": "latest",
+    "sharp-gif": "latest",
+    "youtube-sr": "4.3.11"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^26.0.0",
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "@types/sharp": "latest",
     "eslint": "^10.5.0",
     "eslint-plugin-de-morgan": "^2.1.1",
     "eslint-plugin-import-newlines": "^2.0.0",
     "eslint-plugin-unicorn": "^63.0.0",
     "globals": "^17.4.0",
-    "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.57.2"
   },
   "peerDependencies": {
     "typescript": "^5.9.3"
   },
-  "module": "src/index.ts",
-  "allowScripts": {
-    "esbuild@0.28.1": true,
-    "esbuild@0.27.7": true
-  }
+  "trustedDependencies": [
+    "esbuild"
+  ]
 }

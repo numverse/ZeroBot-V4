@@ -52,7 +52,7 @@ export function randomInRange(min: number, max: number, float: boolean = false):
   * randomArray([{ a: 1 }, { b: 2 }, { c: 3 }]); // {c: 3}
   * ```
   */
-export function randomInArray(arr: unknown[]): unknown {
+export function randomInArray<T>(arr: T[]): T {
   assertNonEmptyArray(arr, "randomInArray");
 
   const value = arr[Math.floor(Math.random() * arr.length)];
@@ -97,7 +97,7 @@ export function averageOfArray(arr: number[]): number {
  * shuffleArray([1, 2, 3, 4, 5, 6]); // [3, 1, 5, 2, 6, 4]
  * ```
  */
-export function shuffleArray(array: unknown[]): unknown[] {
+export function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
