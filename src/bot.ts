@@ -5,7 +5,6 @@ import {
   Options,
 } from "discord.js";
 
-import { DISCORD_TOKEN } from "~/config";
 import Core from "~/core/Core";
 
 import { AccountCommand } from "~/commands/account";
@@ -93,5 +92,5 @@ new Core({
     ItemService,
     SnipeService,
   ],
-  token: DISCORD_TOKEN,
+  token: process.env["DISCORD_TOKEN"] ?? "",
 });

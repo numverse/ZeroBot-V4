@@ -5,7 +5,6 @@ import {
   type InteractionReplyOptions,
 } from "discord.js";
 
-import { SUPPORT_GUILD_ID } from "~/config";
 import type Core from "~/core/Core";
 import { BotCommand } from "~/core/types/BotCommand";
 
@@ -26,7 +25,7 @@ export class TestCommand extends BotCommand {
         type: ApplicationCommandType.ChatInput,
       },
       options: {
-        guilds: [SUPPORT_GUILD_ID],
+        guilds: [process.env["SUPPORT_GUILD_ID"] ?? "678566031874064394"],
         whitelist: ["532239959281893397"],
       },
     });

@@ -9,7 +9,6 @@ import {
 import fs from "node:fs";
 import path from "node:path";
 
-import { SUPPORT_GUILD_ID } from "~/config";
 import type Core from "~/core/Core";
 import { BotCommand } from "~/core/types/BotCommand";
 
@@ -32,7 +31,7 @@ export class RestartCommand extends BotCommand {
         type: ApplicationCommandType.ChatInput,
       },
       options: {
-        guilds: [SUPPORT_GUILD_ID],
+        guilds: [process.env["SUPPORT_GUILD_ID"] ?? "678566031874064394"],
         whitelist: ["532239959281893397", "285229678443102218"],
       },
     });
