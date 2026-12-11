@@ -64,7 +64,7 @@ const REF_CMD: Record<string, string[]> = {
   "botinfo": ["botinfo"],
   "color": ["utility", "color-picker"],
   "comp": ["game", "comp"],
-  "config": ["account", "settings"],
+  "config": ["account", "school"],
   "d-day": ["d-day", "list"],
   "gamble": ["game", "gamble", "evenodd"],
   "google": ["utility", "search", "google"],

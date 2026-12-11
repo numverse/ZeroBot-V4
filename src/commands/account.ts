@@ -5,7 +5,7 @@ import {
 
 import { AccountCreateSubcommand } from "~/commands/subcommands/account/create";
 import { AccountDeleteSubcommand } from "~/commands/subcommands/account/delete";
-import { AccountSettingsSubcommand } from "~/commands/subcommands/account/settings";
+import { AccountSchoolSubcommand } from "~/commands/subcommands/account/school";
 import {
   BotCommand,
   type Subcommand,
@@ -35,7 +35,7 @@ export class AccountCommand extends BotCommand {
     this.registerSubcommands([
       new AccountCreateSubcommand(this),
       new AccountDeleteSubcommand(this),
-      new AccountSettingsSubcommand(this),
+      new AccountSchoolSubcommand(this),
     ]);
   }
 }

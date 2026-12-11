@@ -129,7 +129,7 @@ export class UtilitySchoolMealSubcommand extends Subcommand {
         embeds: [
           {
             color: Colors.error,
-            description: `아래 명령어로 학교를 설정해주세요.\n${mentionCommand(core, "account", "settings")}`,
+            description: `아래 명령어의 \`학교\` 옵션으로 학교를 설정해주세요.\n${mentionCommand(core, "account", "school")}`,
             title: "설정된 학교 정보가 없습니다.",
           },
         ],
